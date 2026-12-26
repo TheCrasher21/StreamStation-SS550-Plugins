@@ -69,3 +69,11 @@ powershell -ExecutionPolicy Bypass -File .\build-all.ps1
 ```
 
 Esto compilará todos los ejecutables, generará los 4 paquetes `.sdPlugin` en `dist/` y los comprimirá en `.zip` listos para instalar.
+
+---
+
+## Créditos / Contributors
+
+* **[@TheCrasher21](https://github.com/TheCrasher21)** — Idea, pruebas en hardware real (Redragon StreamCraft SS-550) y dirección del proyecto.
+* **Antigravity (Google DeepMind)** — Desarrollo asistido por IA (código C#, integración HID/API, empaquetado y documentación).
+
