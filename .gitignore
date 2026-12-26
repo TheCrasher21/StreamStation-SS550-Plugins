@@ -4,3 +4,5 @@
 *.user
 Thumbs.db
 .DS_Store
+DawnCache/
+GPUCache/
