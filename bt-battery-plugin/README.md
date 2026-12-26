@@ -1,5 +1,7 @@
 # Batería Bluetooth y Teléfono
 
+![Vista previa](./images/preview.png)
+
 Incluye selector de dispositivos Bluetooth/mandos Sony (DualSense PS5 y DualShock 4 por BT/USB) y botón de batería del teléfono vía Enlace Móvil.
 
 ## Requisitos

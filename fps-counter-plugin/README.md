@@ -1,5 +1,7 @@
 # FPS Counter (RTSS)
 
+![Vista previa](./images/preview.png)
+
 Muestra los FPS en tiempo real en el botón, con colores de alerta y 3 modos (App, Frametime ms, Min/Max) + lista de apps ignoradas.
 
 ## Requisitos

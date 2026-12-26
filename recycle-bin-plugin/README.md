@@ -1,5 +1,7 @@
 # Papelera de Reciclaje
 
+![Vista previa](./images/preview.png)
+
 Muestra el tamaño y cantidad de archivos en la Papelera y permite vaciarla con doble toque de seguridad.
 
 ## Requisitos

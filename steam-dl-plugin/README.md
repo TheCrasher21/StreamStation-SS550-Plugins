@@ -1,5 +1,7 @@
 # Descargas de Steam
 
+![Vista previa](./images/preview.png)
+
 Muestra el progreso en vivo (%, GB, velocidad en Mbps y barra) de cualquier juego descargándose o actualizándose en Steam.
 
 ## Requisitos

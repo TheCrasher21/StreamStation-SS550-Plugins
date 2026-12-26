@@ -1,5 +1,7 @@
 # Apagar Monitores
 
+![Vista previa](./images/preview.png)
+
 Apaga las pantallas al instante sin suspender el PC ni cortar descargas.
 
 ## Requisitos

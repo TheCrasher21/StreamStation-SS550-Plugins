@@ -1,5 +1,7 @@
 # Reiniciar Stream Station
 
+![Vista previa](./images/preview.png)
+
 Cierra por completo Stream Station y lo vuelve a abrir automáticamente con 1 toque.
 
 ## Requisitos

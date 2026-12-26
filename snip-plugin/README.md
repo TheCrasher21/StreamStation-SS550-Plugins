@@ -1,5 +1,7 @@
 # Recorte de Pantalla
 
+![Vista previa](./images/preview.png)
+
 Abre la herramienta de recorte de Windows (Win + Shift + S) con 1 toque.
 
 ## Requisitos

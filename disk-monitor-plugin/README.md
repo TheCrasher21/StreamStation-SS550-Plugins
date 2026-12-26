@@ -1,5 +1,7 @@
 # Discos (C: D: E:)
 
+![Vista previa](./images/preview.png)
+
 Muestra hasta 3 particiones fijas con su porcentaje y barra de uso en 1 solo botón. Al pulsar alterna entre % libre, % usado y GB libres.
 
 ## Requisitos

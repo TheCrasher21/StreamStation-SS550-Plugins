@@ -1,5 +1,7 @@
 # Luces (Alexa / Webhook)
 
+![Vista previa](./images/preview.png)
+
 Enciende y apaga tus luces desde la SS-550 usando Webhooks HTTP (compatible con Virtual Smart Home / Voice Monkey / IFTTT).
 
 ## Requisitos

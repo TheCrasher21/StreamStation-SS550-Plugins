@@ -1,5 +1,7 @@
 # Now Playing (Multimedia)
 
+![Vista previa](./images/preview.png)
+
 Muestra el título, artista y carátula de lo que suena en Windows (Spotify, YouTube, navegadores, VLC) con botón Play/Pausa.
 
 ## Requisitos

@@ -1,5 +1,7 @@
 # Juego Activo (PC / PS5)
 
+![Vista previa](./images/preview.png)
+
 Botón dividido (PC arriba / PS5 abajo) o botones separados. PC extrae el icono del .exe y PS5 detecta encendido/reposo/apagado en LAN (DHCP) + último juego y carátula vía PSN GraphQL.
 
 ## Requisitos

@@ -1,5 +1,7 @@
 # Clima en Vivo
 
+![Vista previa](./images/preview.png)
+
 Muestra icono del clima, temperatura actual y mínima/máxima del día usando Open-Meteo (sin API key). Ciudad configurable en propiedades.
 
 ## Requisitos

@@ -1,5 +1,7 @@
 # Kill App (Emergencia)
 
+![Vista previa](./images/preview.png)
+
 Cierra a la fuerza la aplicación o juego congelado en primer plano con doble toque de seguridad (protege procesos críticos de Windows).
 
 ## Requisitos

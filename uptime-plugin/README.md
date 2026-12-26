@@ -1,5 +1,7 @@
 # Uptime y Reloj del PC
 
+![Vista previa](./images/preview.png)
+
 Muestra fecha, hora actual (con toggle de segundos) y tiempo encendido de Windows desde el último reinicio.
 
 ## Requisitos

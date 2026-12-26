@@ -1,5 +1,7 @@
 # Fijar Ventana (Always on Top)
 
+![Vista previa](./images/preview.png)
+
 Muestra si la ventana activa está fijada (PIN ON / OFF) y permite fijarla o soltarla encima de las demás con 1 toque.
 
 ## Requisitos

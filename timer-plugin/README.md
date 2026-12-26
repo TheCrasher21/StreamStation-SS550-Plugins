@@ -1,5 +1,7 @@
 # Temporizador Rápido
 
+![Vista previa](./images/preview.png)
+
 Cuenta regresiva configurable en minutos desde propiedades, con alerta sonora y parpadeo al llegar a 00:00.
 
 ## Requisitos

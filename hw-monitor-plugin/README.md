@@ -1,5 +1,7 @@
 # Monitor PC (CPU / GPU / RAM)
 
+![Vista previa](./images/preview.png)
+
 3 botones individuales con barra de uso: CPU (% + °C), GPU (% + °C) y RAM (% + GB).
 
 ## Requisitos

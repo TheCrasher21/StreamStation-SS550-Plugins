@@ -1,5 +1,7 @@
 # Cambio de Audio
 
+![Vista previa](./images/preview.png)
+
 Alterna con 1 toque entre dos dispositivos de reproducción de Windows (configurable en las propiedades del botón).
 
 ## Requisitos

@@ -1,5 +1,7 @@
 # Notificaciones Teléfono
 
+![Vista previa](./images/preview.png)
+
 Cuadrícula 2×2 (WSP, IG, TT, OTROS) que cambia al icono oficial en grande cuando llega un mensaje de WhatsApp, Instagram o TikTok.
 
 ## Requisitos

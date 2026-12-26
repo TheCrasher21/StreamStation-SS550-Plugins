@@ -1,5 +1,7 @@
 # Batería INZONE Buds
 
+![Vista previa](./images/preview.png)
+
 Botón dividido en 3 (L, R arriba y Caja abajo) leyendo directamente el protocolo HID del dongle Sony INZONE Buds (054C:0EC2).
 
 ## Requisitos
