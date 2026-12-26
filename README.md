@@ -1,4 +1,4 @@
-# StreamCraft — Plugins para Redragon SS-550 / Stream Station
+# Stream Station — Plugins para Redragon StreamCraft SS-550
 
 Colección de plugins nativos en C# (`.NET Framework 4.x`, sin dependencias externas) diseñados para **Redragon StreamCraft SS-550** y **MiraBox Stream Station** en Windows 10/11.
 
