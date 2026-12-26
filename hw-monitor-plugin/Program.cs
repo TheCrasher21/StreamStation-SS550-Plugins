@@ -385,12 +385,15 @@ namespace HwMonitorPlugin
                     ? Color.FromArgb(217, 70, 239)  // Magenta/Purple for CPU
                     : Color.FromArgb(34, 211, 238); // Cyan for GPU
 
+                int warnTemp = kind == MonitorKind.Cpu ? 75 : 70;
+                int critTemp = kind == MonitorKind.Cpu ? 85 : 83;
+
                 Color tempColor;
                 if (temp < 0)
                     tempColor = Color.FromArgb(130, 140, 158);
-                else if (temp >= 83)
+                else if (temp >= critTemp)
                     tempColor = Color.FromArgb(248, 113, 113); // Hot Red
-                else if (temp >= 70)
+                else if (temp >= warnTemp)
                     tempColor = Color.FromArgb(250, 204, 21);  // Warm Yellow
                 else
                     tempColor = Color.FromArgb(74, 222, 128);  // Cool Green
