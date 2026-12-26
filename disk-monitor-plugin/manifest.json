@@ -2,7 +2,7 @@
   "Actions": [
     {
       "Icon": "images/actionIcon",
-      "Name": "Discos (C: D: E:)",
+      "Name": "Monitor de Discos",
       "States": [
         {
           "Image": "images/default",
@@ -17,7 +17,7 @@
       ],
       "UserTitleEnabled": false,
       "SupportedInMultiActions": false,
-      "Tooltip": "Muestra partición y porcentaje de los 3 discos (C:, D:, E:) en un solo botón",
+      "Tooltip": "Muestra partición y porcentaje de los discos que selecciones (1 a 3 en un botón)",
       "UUID": "com.streamcraft.diskmonitor.all",
       "PropertyInspectorPath": "PropertyInspector/index.html"
     }
@@ -28,10 +28,10 @@
   "CategoryIcon": "images/icon",
   "CodePath": "DiskMonitorPlugin.exe",
   "CodePathWin": "DiskMonitorPlugin.exe",
-  "Description": "Muestra partición y porcentaje de tus discos C:, D: y E: en un solo botón",
-  "Name": "Discos (C: D: E:)",
+  "Description": "Muestra el porcentaje de los discos seleccionados en un solo botón",
+  "Name": "Monitor de Discos",
   "Icon": "images/icon",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "OS": [
     {
       "Platform": "windows",

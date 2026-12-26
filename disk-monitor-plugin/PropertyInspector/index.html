@@ -2,39 +2,105 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Disk Monitor (C/D/E)</title>
+  <title>Monitor de Discos</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #2d2d2d;
-      color: #d8d8d8;
-      margin: 0;
-      padding: 12px;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    .card {
-      background: #232323;
-      border: 1px solid #3a3a3a;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    h3 {
-      margin: 0 0 6px 0;
-      font-size: 13px;
-      color: #ffffff;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #2d2d2d; color: #d8d8d8; margin: 0; padding: 12px; font-size: 12px; line-height: 1.5; }
+    .card { background: #232323; border: 1px solid #3a3a3a; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+    h3 { margin: 0 0 6px 0; font-size: 13px; color: #ffffff; }
+    .disk-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+    .hint { font-size: 11px; color: #9e9e9e; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h3>Disk Monitor (StreamCraft)</h3>
-    <div>Muestra en 1 solo botón las particiones <b>C:</b>, <b>D:</b> y <b>E:</b> con su porcentaje y barra de uso.</div>
+    <h3>Discos a mostrar (máx. 3)</h3>
+    <div id="diskList">Cargando discos...</div>
+    <div id="status" class="hint">Si no marcas ninguno, muestra automáticamente hasta 3 discos del sistema.</div>
   </div>
   <div class="card">
     <h3>Al presionar el botón</h3>
     <div>Alterna entre mostrar <b>% libre</b>, <b>% usado</b> o <b>GB libres</b>.</div>
   </div>
+
+  <script>
+    let websocket = null;
+    let uuid = null;
+    let btnContext = null;
+    let action = "com.streamcraft.diskmonitor.all";
+    let settings = { selectedDisks: "" };
+
+    function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      uuid = inUUID;
+      const actionInfo = JSON.parse(inActionInfo || "{}");
+      if (actionInfo.action) action = actionInfo.action;
+      btnContext = actionInfo.context || inUUID;
+      settings = Object.assign(settings, (actionInfo.payload && actionInfo.payload.settings) || {});
+
+      websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+      websocket.onopen = function () {
+        websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: uuid }));
+        requestDisks();
+      };
+      websocket.onmessage = function (evt) {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.event === "sendToPropertyInspector" && msg.payload && msg.payload.disks) {
+            renderDisks(msg.payload.disks);
+          }
+        } catch (e) {}
+      };
+    }
+
+    function requestDisks() {
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          action: action,
+          event: "sendToPlugin",
+          context: btnContext,
+          payload: { command: "listDisks" }
+        }));
+      }
+    }
+
+    function renderDisks(disks) {
+      const container = document.getElementById("diskList");
+      container.innerHTML = "";
+      const selected = (settings.selectedDisks || "").split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
+
+      disks.forEach(function (d) {
+        const label = document.createElement("label");
+        label.className = "disk-row";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = d.letter;
+        cb.checked = selected.length === 0 ? (disks.indexOf(d) < 3) : selected.includes(d.letter.toUpperCase());
+        cb.addEventListener("change", saveSelection);
+
+        const span = document.createElement("span");
+        span.textContent = d.letter + " " + (d.label ? ("(" + d.label + ") ") : "") + "— " + d.freePct + "% libre";
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    function saveSelection() {
+      const cbs = Array.from(document.querySelectorAll("#diskList input[type=checkbox]"));
+      const checked = cbs.filter(c => c.checked).map(c => c.value).slice(0, 3);
+      cbs.forEach(c => { if (c.checked && !checked.includes(c.value)) c.checked = false; });
+
+      settings.selectedDisks = checked.join(",");
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          event: "setSettings",
+          context: uuid,
+          payload: settings
+        }));
+        document.getElementById("status").textContent = checked.length > 0
+          ? ("Mostrando: " + checked.join(", "))
+          : "Modo automático (hasta 3 discos).";
+      }
+    }
+  </script>
 </body>
 </html>
