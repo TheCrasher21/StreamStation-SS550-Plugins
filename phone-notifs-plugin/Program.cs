@@ -13,6 +13,9 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
+using Windows.Foundation;
+using Windows.UI.Notifications;
+using Windows.UI.Notifications.Management;
 
 namespace PhoneNotifsPlugin
 {
@@ -116,7 +119,7 @@ namespace PhoneNotifsPlugin
                 if (!Contexts.IsEmpty)
                 {
                     int wsp, ig, tt, other, total;
-                    ReadNotifications(out wsp, out ig, out tt, out other, out total);
+                    await ReadNotificationsAsync(out wsp, out ig, out tt, out other, out total).ConfigureAwait(false);
 
                     string spotlightApp = PickSpotlightApp(wsp, ig, tt, cycle);
                     cycle++;
@@ -293,6 +296,57 @@ namespace PhoneNotifsPlugin
             }
         }
 
+        private static Task<T> AwaitOp<T>(IAsyncOperation<T> op)
+        {
+            var tcs = new TaskCompletionSource<T>();
+            op.Completed = (info, status) =>
+            {
+                if (status == AsyncStatus.Completed) tcs.TrySetResult(info.GetResults());
+                else if (status == AsyncStatus.Canceled) tcs.TrySetCanceled();
+                else tcs.TrySetException(info.ErrorCode ?? new Exception("WinRT error"));
+            };
+            return tcs.Task;
+        }
+
+        private static async Task<int> ReadWindowsPhoneToastOthersAsync()
+        {
+            int count = 0;
+            try
+            {
+                var listener = UserNotificationListener.Current;
+                var access = await AwaitOp(listener.RequestAccessAsync()).ConfigureAwait(false);
+                if (access != UserNotificationListenerAccessStatus.Allowed) return 0;
+
+                var list = await AwaitOp(listener.GetNotificationsAsync(NotificationKinds.Toast)).ConfigureAwait(false);
+                if (list == null) return 0;
+
+                foreach (var n in list)
+                {
+                    try
+                    {
+                        string appId = n.AppInfo != null ? (n.AppInfo.AppUserModelId ?? "") : "";
+                        if (appId.IndexOf("YourPhone", StringComparison.OrdinalIgnoreCase) < 0) continue;
+
+                        string bodyText = "";
+                        var visual = n.Notification != null ? n.Notification.Visual : null;
+                        var binding = visual != null ? visual.GetBinding(KnownNotificationBindings.ToastGeneric) : null;
+                        if (binding != null)
+                        {
+                            foreach (var te in binding.GetTextElements())
+                                bodyText += " " + (te.Text ?? "");
+                        }
+                        string low = bodyText.ToLowerInvariant();
+                        if (low.Contains("whatsapp") || low.Contains("instagram") || low.Contains("tiktok"))
+                            continue;
+                        count++;
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+            return count;
+        }
+
         private static void ReadNotifications(out int wsp, out int ig, out int tt, out int other, out int total)
         {
             wsp = 0; ig = 0; tt = 0; other = 0; total = 0;
@@ -305,23 +359,35 @@ namespace PhoneNotifsPlugin
                 if (!File.Exists(path)) return;
                 string raw = File.ReadAllText(path, Encoding.UTF8);
 
+                int jsonTotal = 0;
                 var mCount = Regex.Match(raw, "\"text\"\\s*:\\s*\"\\d+\\s+(?:de|of)\\s+(\\d+)\"");
                 if (mCount.Success)
-                    int.TryParse(mCount.Groups[1].Value, out total);
+                    int.TryParse(mCount.Groups[1].Value, out jsonTotal);
 
+                int notifCards = 0;
                 foreach (Match m in Regex.Matches(raw, "\"text\"\\s*:\\s*\"([^\"]{2,80})\""))
                 {
                     string t = Regex.Unescape(m.Groups[1].Value).ToLowerInvariant();
                     if (t.Contains("whatsapp")) wsp++;
                     else if (t.Contains("instagram")) ig++;
                     else if (t.Contains("tiktok")) tt++;
+                    else if (t.Contains("notificaci") || t.Contains("notification")) notifCards++;
                 }
 
                 int social = wsp + ig + tt;
-                if (total == 0 && social > 0) total = social;
-                other = Math.Max(0, total - social);
+                int jsonOther = Math.Max(0, Math.Max(jsonTotal - social, notifCards));
+                int winOther = ReadWindowsPhoneToastOthersAsync().GetAwaiter().GetResult();
+
+                other = Math.Max(jsonOther, winOther);
+                total = social + other;
             }
             catch { }
+        }
+
+        private static Task ReadNotificationsAsync(out int wsp, out int ig, out int tt, out int other, out int total)
+        {
+            ReadNotifications(out wsp, out ig, out tt, out other, out total);
+            return Task.FromResult(0);
         }
 
         private static string RenderPngBase64(int wsp, int ig, int tt, int other, int total)

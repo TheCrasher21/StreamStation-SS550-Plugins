@@ -15,7 +15,7 @@ $compileList = @(
   @{ dir="audio-switch-plugin"; exe="AudioSwitchPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll") },
   @{ dir="inzone-battery-plugin"; exe="InzoneBatteryPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll") },
   @{ dir="bt-battery-plugin"; exe="BtBatteryPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll") },
-  @{ dir="phone-notifs-plugin"; exe="PhoneNotifsPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll") },
+  @{ dir="phone-notifs-plugin"; exe="PhoneNotifsPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll","System.Runtime.dll","C:\Windows\System32\WinMetadata\Windows.Foundation.winmd","C:\Windows\System32\WinMetadata\Windows.UI.winmd","C:\Windows\System32\WinMetadata\Windows.ApplicationModel.winmd") },
   @{ dir="lights-plugin"; exe="LightsPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll","System.Net.Http.dll") },
   @{ dir="weather-plugin"; exe="WeatherPlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll","System.Net.Http.dll") },
   @{ dir="uptime-plugin"; exe="UptimePlugin.exe"; refs=@("System.Drawing.dll","System.Web.Extensions.dll") },
