@@ -20,6 +20,7 @@ namespace SuiteHost
         public Process Proc;
         public WebSocket Ws;
         public SemaphoreSlim SendLock = new SemaphoreSlim(1, 1);
+        public ConcurrentDictionary<string, string> ReplayEvents = new ConcurrentDictionary<string, string>();
     }
 
     internal static class Program
@@ -70,20 +71,11 @@ namespace SuiteHost
                 var cts = new CancellationTokenSource();
                 var acceptTask = AcceptChildrenLoopAsync(listener, cts.Token);
 
-                // Spawn all child exes pointing to our local proxy port
+                // Spawn all child exes pointing to our local proxy port and auto-respawn if one exits
                 for (int i = 0; i < Workers.Count; i++)
                 {
-                    var w = Workers[i];
-                    string exePath = Path.Combine(_baseDir, w.ExeName);
-                    if (!File.Exists(exePath)) continue;
-                    string childArgs = string.Format("-port {0} -pluginUUID child_{1} -registerEvent registerPlugin -info \"{2}\"",
-                        localPort, i, info.Replace("\"", "\\\""));
-                    w.Proc = Process.Start(new ProcessStartInfo(exePath, childArgs)
-                    {
-                        WorkingDirectory = _baseDir,
-                        UseShellExecute = false,
-                        CreateNoWindow = true
-                    });
+                    int idx = i;
+                    var _ = Task.Run(() => WatchChildAsync(idx, localPort, info, cts.Token));
                 }
 
                 await UpstreamReceiveLoopAsync(cts.Token).ConfigureAwait(false);
@@ -91,6 +83,37 @@ namespace SuiteHost
                 try { listener.Stop(); } catch { }
                 KillChildren();
                 try { await acceptTask.ConfigureAwait(false); } catch { }
+            }
+        }
+
+        private static async Task WatchChildAsync(int idx, int localPort, string info, CancellationToken ct)
+        {
+            var w = Workers[idx];
+            string exePath = Path.Combine(_baseDir, w.ExeName);
+            if (!File.Exists(exePath)) return;
+
+            string childArgs = string.Format("-port {0} -pluginUUID child_{1} -registerEvent registerPlugin -info \"{2}\"",
+                localPort, idx, info.Replace("\"", "\\\""));
+
+            while (!ct.IsCancellationRequested)
+            {
+                try
+                {
+                    w.Proc = Process.Start(new ProcessStartInfo(exePath, childArgs)
+                    {
+                        WorkingDirectory = _baseDir,
+                        UseShellExecute = false,
+                        CreateNoWindow = true
+                    });
+                    if (w.Proc != null)
+                    {
+                        while (!ct.IsCancellationRequested && !w.Proc.HasExited)
+                            await Task.Delay(500, ct).ConfigureAwait(false);
+                    }
+                }
+                catch { }
+                if (!ct.IsCancellationRequested)
+                    await Task.Delay(1000, ct).ConfigureAwait(false);
             }
         }
 
@@ -172,6 +195,8 @@ namespace SuiteHost
                                 {
                                     owner = Workers[idx];
                                     owner.Ws = ws;
+                                    foreach (var kv in owner.ReplayEvents)
+                                        await SendToChildAsync(owner, kv.Value).ConfigureAwait(false);
                                 }
                             }
                         }
@@ -239,6 +264,18 @@ namespace SuiteHost
 
                 if (target != null)
                 {
+                    string evt = msg.ContainsKey("event") ? msg["event"] as string : "";
+                    if (!string.IsNullOrEmpty(context))
+                    {
+                        if (evt == "willAppear" || evt == "didReceiveSettings")
+                            target.ReplayEvents[evt + "|" + context] = raw;
+                        else if (evt == "willDisappear")
+                        {
+                            string dummy;
+                            target.ReplayEvents.TryRemove("willAppear|" + context, out dummy);
+                            target.ReplayEvents.TryRemove("didReceiveSettings|" + context, out dummy);
+                        }
+                    }
                     await SendToChildAsync(target, raw).ConfigureAwait(false);
                 }
                 else
