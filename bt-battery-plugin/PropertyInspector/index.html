@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Batería Bluetooth / Mando</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #2d2d2d;
+      color: #d8d8d8;
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .card {
+      background: #232323;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: #bcbcbc;
+      font-weight: 600;
+    }
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #4a4a4a;
+      background: #181818;
+      color: #ffffff;
+      font-size: 12px;
+    }
+    button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      background: #0070d1;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1483e6; }
+    .hint {
+      font-size: 11px;
+      color: #9e9e9e;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Seleccionar dispositivo</h3>
+    <label for="deviceSelect">Dispositivo Bluetooth / Mando</label>
+    <select id="deviceSelect">
+      <option value="auto">Automático (primer conectado)</option>
+    </select>
+    <button id="refreshBtn">Actualizar lista</button>
+    <div id="status" class="hint"></div>
+  </div>
+  <div class="card">
+    <h3>Compatibilidad</h3>
+    <div>• <b>Mandos Sony:</b> DualSense (PS5), DualSense Edge y DualShock 4 (Bluetooth y USB).</div>
+    <div>• <b>Bluetooth Windows:</b> cualquier dispositivo con reporte de batería en Windows (Xbox, auriculares, etc.).</div>
+  </div>
+
+  <script>
+    let websocket = null;
+    let uuid = null;
+    let btnContext = null;
+    let action = "com.streamcraft.btbattery.device";
+    let settings = { deviceId: "auto", deviceName: "" };
+    let gotDevices = false;
+
+    function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      uuid = inUUID;
+      const actionInfo = JSON.parse(inActionInfo || "{}");
+      if (actionInfo.action) action = actionInfo.action;
+      btnContext = actionInfo.context || inUUID;
+      settings = (actionInfo.payload && actionInfo.payload.settings) || { deviceId: "auto", deviceName: "" };
+
+      websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+      websocket.onopen = function () {
+        websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: uuid }));
+        requestDevices();
+        setTimeout(function () { if (!gotDevices) requestDevices(); }, 450);
+      };
+      websocket.onmessage = function (evt) {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.event === "sendToPropertyInspector" && msg.payload && msg.payload.devices) {
+            gotDevices = true;
+            renderDevices(msg.payload.devices);
+          }
+        } catch (e) {}
+      };
+    }
+
+    function requestDevices() {
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          action: action,
+          event: "sendToPlugin",
+          context: btnContext,
+          payload: { command: "listDevices" }
+        }));
+      }
+    }
+
+    function renderDevices(devices) {
+      const sel = document.getElementById("deviceSelect");
+      const currentId = settings.deviceId || "auto";
+      sel.innerHTML = "";
+
+      const autoOpt = document.createElement("option");
+      autoOpt.value = "auto";
+      autoOpt.textContent = "Automático (primer conectado)";
+      sel.appendChild(autoOpt);
+
+      let foundSelected = (currentId === "auto");
+      devices.forEach(function (d) {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.name + (d.pct >= 0 ? " (" + d.pct + "%)" : "");
+        sel.appendChild(opt);
+        if (d.id === currentId) foundSelected = true;
+      });
+
+      if (!foundSelected && currentId) {
+        const offOpt = document.createElement("option");
+        offOpt.value = currentId;
+        offOpt.textContent = (settings.deviceName || currentId) + " (Desconectado)";
+        sel.appendChild(offOpt);
+      }
+
+      sel.value = currentId;
+      document.getElementById("status").textContent =
+        devices.length > 0 ? (devices.length + " dispositivo(s) detectado(s).") : "No hay dispositivos con batería detectados ahora.";
+    }
+
+    document.getElementById("deviceSelect").addEventListener("change", function () {
+      const sel = document.getElementById("deviceSelect");
+      const opt = sel.options[sel.selectedIndex];
+      settings.deviceId = sel.value;
+      settings.deviceName = opt ? opt.textContent.replace(/\s*\([^)]*\)\s*$/, "") : "";
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          event: "setSettings",
+          context: uuid,
+          payload: settings
+        }));
+      }
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", function () {
+      requestDevices();
+    });
+  </script>
+</body>
+</html>

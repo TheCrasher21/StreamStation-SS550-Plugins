@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Game Status (PC + PlayStation)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #2d2d2d;
+      color: #d8d8d8;
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .card {
+      background: #232323;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: #bcbcbc;
+      font-weight: 600;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #4a4a4a;
+      background: #181818;
+      color: #ffffff;
+      font-size: 12px;
+    }
+    button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      background: #0070d1;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1483e6; }
+    .hint {
+      font-size: 11px;
+      color: #9e9e9e;
+      margin-top: 6px;
+    }
+    code {
+      background: #161616;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #79c0ff;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>PC / Steam</h3>
+    <div>Detecta automáticamente juegos de <b>Steam</b>, <b>Epic</b>, <b>Battle.net</b>, <b>Riot</b>, <b>Xbox</b>, <b>Ubisoft</b> y apps 3D activas en RTSS.</div>
+  </div>
+
+  <div class="card">
+    <h3>PlayStation / Sony (PSN + Remote Play)</h3>
+    <label for="npsso">Token NPSSO de PlayStation (opcional)</label>
+    <input id="npsso" type="password" placeholder="Pega aquí tu código npsso de 64 caracteres..." />
+    <button id="saveBtn">Guardar token PSN</button>
+    <div id="status" class="hint"></div>
+    <div class="hint">
+      <b>Cómo obtener tu NPSSO (10 seg):</b><br/>
+      1. Inicia sesión en <code>playstation.com</code> en tu navegador.<br/>
+      2. Abre <code>https://ca.account.sony.com/api/v1/ssocookie</code><br/>
+      3. Copia el valor de <code>"npsso"</code> y pégalo arriba.<br/><br/>
+      <i>Si lo dejas vacío, el botón seguirá detectando <b>PS Remote Play</b> y <b>Chiaki-ng</b> en tu PC.</i>
+    </div>
+  </div>
+
+  <script>
+    let websocket = null;
+    let uuid = null;
+    let actionInfo = null;
+    let settings = {};
+
+    function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      uuid = inUUID;
+      actionInfo = JSON.parse(inActionInfo || "{}");
+      settings = (actionInfo.payload && actionInfo.payload.settings) || {};
+      if (settings.npsso) {
+        document.getElementById("npsso").value = settings.npsso;
+      }
+
+      websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+      websocket.onopen = function () {
+        websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: uuid }));
+        websocket.send(JSON.stringify({ event: "getGlobalSettings", context: uuid }));
+      };
+      websocket.onmessage = function (evt) {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.event === "didReceiveGlobalSettings" && msg.payload && msg.payload.settings) {
+            if (msg.payload.settings.npsso) {
+              document.getElementById("npsso").value = msg.payload.settings.npsso;
+            }
+          }
+        } catch (e) {}
+      };
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", function () {
+      const val = document.getElementById("npsso").value.trim();
+      settings.npsso = val;
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          event: "setSettings",
+          context: uuid,
+          payload: settings
+        }));
+        websocket.send(JSON.stringify({
+          event: "setGlobalSettings",
+          context: uuid,
+          payload: { npsso: val }
+        }));
+        document.getElementById("status").textContent = val
+          ? "Token guardado. Actualizando estado de PlayStation..."
+          : "Token borrado. Solo detección local.";
+      }
+    });
+  </script>
+</body>
+</html>

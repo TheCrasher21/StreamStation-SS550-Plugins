@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Descargas de Steam",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra en vivo si Steam está descargando o actualizando un juego",
+      "UUID": "com.streamcraft.steamdl.status",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Gaming y Multimedia",
+  "CategoryIcon": "images/icon",
+  "CodePath": "SteamDlPlugin.exe",
+  "CodePathWin": "SteamDlPlugin.exe",
+  "Description": "Muestra el progreso de descargas/actualizaciones activas en Steam",
+  "Name": "Descargas de Steam",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

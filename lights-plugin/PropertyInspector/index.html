@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Luces (Alexa / Webhook)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #2d2d2d;
+      color: #d8d8d8;
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .card {
+      background: #232323;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      margin: 6px 0 3px 0;
+      color: #bcbcbc;
+      font-weight: 600;
+    }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #4a4a4a;
+      background: #181818;
+      color: #ffffff;
+      font-size: 12px;
+    }
+    button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      background: #eab308;
+      color: #111111;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #facc15; }
+    .hint {
+      font-size: 11px;
+      color: #9e9e9e;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Configurar Luces (Voice Monkey / Webhook)</h3>
+    <label for="lightName">Nombre en el botón</label>
+    <input id="lightName" type="text" placeholder="ej: Luz Pieza" />
+
+    <label for="urlOn">URL Encender (o Toggle único)</label>
+    <input id="urlOn" type="text" placeholder="https://api-v2.voicemonkey.io/trigger?..." />
+
+    <label for="urlOff">URL Apagar (opcional)</label>
+    <input id="urlOff" type="text" placeholder="https://api-v2.voicemonkey.io/trigger?..." />
+
+    <button id="saveBtn">Guardar</button>
+    <div id="status" class="hint"></div>
+  </div>
+  <div class="card">
+    <h3>Cómo obtener la URL en Voice Monkey</h3>
+    <div class="hint">
+      1. Entra a <b>voicemonkey.io</b> e inicia sesión con tu cuenta de Amazon.<br/>
+      2. Crea 2 dispositivos virtuales (ej. <b>Luz ON</b> y <b>Luz OFF</b>).<br/>
+      3. En la app <b>Alexa</b>, activa la skill <b>Voice Monkey</b> y crea 2 Rutinas:<br/>
+      &nbsp;&nbsp;• Cuando se active <i>Luz ON</i> → Encender tu luz Ozom.<br/>
+      &nbsp;&nbsp;• Cuando se active <i>Luz OFF</i> → Apagar tu luz Ozom.<br/>
+      4. Copia las 2 URLs de <b>Trigger</b> en Voice Monkey y pégalas arriba.
+    </div>
+  </div>
+
+  <script>
+    let websocket = null;
+    let uuid = null;
+    let settings = { lightName: "Luz Pieza", urlOn: "", urlOff: "" };
+
+    function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      uuid = inUUID;
+      const actionInfo = JSON.parse(inActionInfo || "{}");
+      settings = Object.assign(settings, (actionInfo.payload && actionInfo.payload.settings) || {});
+      document.getElementById("lightName").value = settings.lightName || "Luz Pieza";
+      document.getElementById("urlOn").value = settings.urlOn || "";
+      document.getElementById("urlOff").value = settings.urlOff || "";
+
+      websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+      websocket.onopen = function () {
+        websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: uuid }));
+      };
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", function () {
+      settings.lightName = document.getElementById("lightName").value.trim() || "Luces";
+      settings.urlOn = document.getElementById("urlOn").value.trim();
+      settings.urlOff = document.getElementById("urlOff").value.trim();
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          event: "setSettings",
+          context: uuid,
+          payload: settings
+        }));
+        document.getElementById("status").textContent = "Configuración guardada.";
+      }
+    });
+  </script>
+</body>
+</html>

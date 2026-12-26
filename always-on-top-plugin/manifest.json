@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Fijar Ventana (Always on Top)",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Fija o suelta la ventana activa siempre encima de las demás",
+      "UUID": "com.streamcraft.alwaysontop.toggle",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Utilidades y Casa",
+  "CategoryIcon": "images/icon",
+  "CodePath": "AlwaysOnTopPlugin.exe",
+  "CodePathWin": "AlwaysOnTopPlugin.exe",
+  "Description": "Fija o suelta la ventana activa siempre encima de todas las demás (Always on Top)",
+  "Name": "Fijar Ventana (Always on Top)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

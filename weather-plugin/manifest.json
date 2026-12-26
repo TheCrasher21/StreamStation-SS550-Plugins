@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Clima en Vivo",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra temperatura actual, mínima/máxima y estado del clima en tu ciudad",
+      "UUID": "com.streamcraft.weather.current",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Utilidades y Casa",
+  "CategoryIcon": "images/icon",
+  "CodePath": "WeatherPlugin.exe",
+  "CodePathWin": "WeatherPlugin.exe",
+  "Description": "Clima en vivo (temperatura actual, mínima y máxima) vía Open-Meteo",
+  "Name": "Clima en Vivo",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Kill App (Doble Toque)",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Cierra a la fuerza la aplicación en primer plano con doble toque de seguridad",
+      "UUID": "com.streamcraft.killapp.kill",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Utilidades y Casa",
+  "CategoryIcon": "images/icon",
+  "CodePath": "KillAppPlugin.exe",
+  "CodePathWin": "KillAppPlugin.exe",
+  "Description": "Cierra aplicaciones o juegos congelados en primer plano con doble toque de seguridad",
+  "Name": "Kill App (Emergencia)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

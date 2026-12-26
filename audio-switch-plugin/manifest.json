@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Cambiar Audio (LG ↔ Voicemeeter)",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Alterna la salida de audio predeterminada entre LG SP2W y Voicemeeter Input",
+      "UUID": "com.streamcraft.audioswitch.toggle",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Gaming y Multimedia",
+  "CategoryIcon": "images/icon",
+  "CodePath": "AudioSwitchPlugin.exe",
+  "CodePathWin": "AudioSwitchPlugin.exe",
+  "Description": "Alterna rápidamente la salida de audio entre LG SP2W y Voicemeeter Input",
+  "Name": "Cambio de Audio (LG / Voicemeeter)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

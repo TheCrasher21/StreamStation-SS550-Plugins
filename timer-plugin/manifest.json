@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Temporizador Rápido",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Cuenta regresiva configurable (5, 15, 25, 45 min) en el botón",
+      "UUID": "com.streamcraft.timer.countdown",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Utilidades y Casa",
+  "CategoryIcon": "images/icon",
+  "CodePath": "TimerPlugin.exe",
+  "CodePathWin": "TimerPlugin.exe",
+  "Description": "Temporizador / cuenta regresiva configurable para tus botones",
+  "Name": "Temporizador Rápido",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

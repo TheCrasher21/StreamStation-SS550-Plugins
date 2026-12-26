@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "FPS Counter",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "12"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra los FPS en tiempo real (via RivaTuner / RTSS)",
+      "UUID": "com.streamcraft.fpscounter.fps",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "PC y Rendimiento",
+  "CategoryIcon": "images/icon",
+  "CodePath": "FpsCounterPlugin.exe",
+  "CodePathWin": "FpsCounterPlugin.exe",
+  "Description": "Contador de FPS en tiempo real para juegos usando RivaTuner (RTSS)",
+  "Name": "FPS Counter (RTSS)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

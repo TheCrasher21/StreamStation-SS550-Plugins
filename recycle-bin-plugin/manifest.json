@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Papelera de Reciclaje",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra el tamaño de la Papelera y permite vaciarla con doble toque",
+      "UUID": "com.streamcraft.recyclebin.status",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Utilidades y Casa",
+  "CategoryIcon": "images/icon",
+  "CodePath": "RecycleBinPlugin.exe",
+  "CodePathWin": "RecycleBinPlugin.exe",
+  "Description": "Muestra cuánto ocupa la Papelera de Windows y permite vaciarla con doble toque",
+  "Name": "Papelera de Reciclaje",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

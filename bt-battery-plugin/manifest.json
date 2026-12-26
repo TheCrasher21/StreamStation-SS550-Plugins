@@ -1,0 +1,65 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Batería Bluetooth / Mando",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra la batería de mandos Sony (DualSense/DualShock 4) y dispositivos Bluetooth",
+      "UUID": "com.streamcraft.btbattery.device",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    },
+    {
+      "Icon": "images/phoneIcon",
+      "Name": "Batería Teléfono (Enlace Móvil)",
+      "States": [
+        {
+          "Image": "images/phoneDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra la batería de tu teléfono desde Enlace Móvil (Phone Link)",
+      "UUID": "com.streamcraft.btbattery.phone",
+      "PropertyInspectorPath": "PropertyInspector/phone.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Batería y Teléfono",
+  "CategoryIcon": "images/icon",
+  "CodePath": "BtBatteryPlugin.exe",
+  "CodePathWin": "BtBatteryPlugin.exe",
+  "Description": "Muestra la batería de mandos Sony, dispositivos Bluetooth y tu teléfono",
+  "Name": "Batería BT y Teléfono",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

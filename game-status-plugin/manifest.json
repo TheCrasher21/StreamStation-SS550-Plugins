@@ -1,0 +1,86 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/splitIcon",
+      "Name": "Juego: PC + PlayStation (Dividido)",
+      "States": [
+        {
+          "Image": "images/splitDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra en 1 botón dividido qué estás jugando en PC/Steam (arriba) y PlayStation/Sony (abajo)",
+      "UUID": "com.streamcraft.gamestatus.split",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    },
+    {
+      "Icon": "images/pcIcon",
+      "Name": "Juego: PC / Steam",
+      "States": [
+        {
+          "Image": "images/pcDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "12"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra qué juego estás ejecutando en Steam o PC",
+      "UUID": "com.streamcraft.gamestatus.pc",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    },
+    {
+      "Icon": "images/psIcon",
+      "Name": "Juego: PlayStation / Sony",
+      "States": [
+        {
+          "Image": "images/psDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "12"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra qué estás jugando en PlayStation (PSN) o PS Remote Play / Chiaki",
+      "UUID": "com.streamcraft.gamestatus.sony",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Gaming y Multimedia",
+  "CategoryIcon": "images/icon",
+  "CodePath": "GameStatusPlugin.exe",
+  "CodePathWin": "GameStatusPlugin.exe",
+  "Description": "Muestra qué juego estás ejecutando en PC/Steam y PlayStation PS5",
+  "Name": "Juego Activo (PC / PS5)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

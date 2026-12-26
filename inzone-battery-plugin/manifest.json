@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "INZONE Buds Batería (L / R / Caja)",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra la batería de tus Sony INZONE Buds (L, R arriba y Caja abajo)",
+      "UUID": "com.streamcraft.inzonebattery.status",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Batería y Teléfono",
+  "CategoryIcon": "images/icon",
+  "CodePath": "InzoneBatteryPlugin.exe",
+  "CodePathWin": "InzoneBatteryPlugin.exe",
+  "Description": "Muestra la batería de tus Sony INZONE Buds (L, R y caja de carga)",
+  "Name": "Batería INZONE Buds",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Discos (C: D: E:)",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra partición y porcentaje de los 3 discos (C:, D:, E:) en un solo botón",
+      "UUID": "com.streamcraft.diskmonitor.all",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "PC y Rendimiento",
+  "CategoryIcon": "images/icon",
+  "CodePath": "DiskMonitorPlugin.exe",
+  "CodePathWin": "DiskMonitorPlugin.exe",
+  "Description": "Muestra partición y porcentaje de tus discos C:, D: y E: en un solo botón",
+  "Name": "Discos (C: D: E:)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

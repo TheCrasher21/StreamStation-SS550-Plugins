@@ -1,0 +1,86 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/cpuIcon",
+      "Name": "CPU (% + °C)",
+      "States": [
+        {
+          "Image": "images/cpuDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra uso (%) y temperatura (°C) del CPU en un solo botón",
+      "UUID": "com.streamcraft.hwmonitor.cpu",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    },
+    {
+      "Icon": "images/gpuIcon",
+      "Name": "GPU (% + °C)",
+      "States": [
+        {
+          "Image": "images/gpuDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra uso (%) y temperatura (°C) de la GPU en un solo botón",
+      "UUID": "com.streamcraft.hwmonitor.gpu",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    },
+    {
+      "Icon": "images/ramIcon",
+      "Name": "RAM (% + GB)",
+      "States": [
+        {
+          "Image": "images/ramDefault",
+          "TitleAlignment": "middle",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra uso (%) y GB de la RAM en un solo botón",
+      "UUID": "com.streamcraft.hwmonitor.ram",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "PC y Rendimiento",
+  "CategoryIcon": "images/icon",
+  "CodePath": "HwMonitorPlugin.exe",
+  "CodePathWin": "HwMonitorPlugin.exe",
+  "Description": "Muestra uso (%) y temperatura (°C) de CPU/GPU y uso de RAM en 1 botón cada uno",
+  "Name": "Monitor PC (CPU / GPU / RAM)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}

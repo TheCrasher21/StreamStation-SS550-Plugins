@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Cambio de Audio</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #2d2d2d;
+      color: #d8d8d8;
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .card {
+      background: #232323;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      margin: 6px 0 3px 0;
+      color: #bcbcbc;
+      font-weight: 600;
+    }
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #4a4a4a;
+      background: #181818;
+      color: #ffffff;
+      font-size: 12px;
+    }
+    .hint {
+      font-size: 11px;
+      color: #9e9e9e;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Dispositivos a alternar</h3>
+    <label for="devA">Dispositivo 1</label>
+    <select id="devA"></select>
+    <label for="devB">Dispositivo 2</label>
+    <select id="devB"></select>
+    <div class="hint">Por defecto alterna entre <b>Voicemeeter Input</b> y <b>Altavoces (LG SP2W)</b>.</div>
+  </div>
+
+  <script>
+    let websocket = null;
+    let uuid = null;
+    let btnContext = null;
+    let action = "com.streamcraft.audioswitch.toggle";
+    let settings = { devA: "", devB: "" };
+
+    function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      uuid = inUUID;
+      const actionInfo = JSON.parse(inActionInfo || "{}");
+      if (actionInfo.action) action = actionInfo.action;
+      btnContext = actionInfo.context || inUUID;
+      settings = (actionInfo.payload && actionInfo.payload.settings) || { devA: "", devB: "" };
+
+      websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+      websocket.onopen = function () {
+        websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: uuid }));
+        requestList();
+      };
+      websocket.onmessage = function (evt) {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.event === "sendToPropertyInspector" && msg.payload && msg.payload.devices) {
+            populate(msg.payload.devices);
+          }
+        } catch (e) {}
+      };
+    }
+
+    function requestList() {
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          action: action,
+          event: "sendToPlugin",
+          context: btnContext,
+          payload: { command: "list" }
+        }));
+      }
+    }
+
+    function populate(devices) {
+      const selA = document.getElementById("devA");
+      const selB = document.getElementById("devB");
+      selA.innerHTML = "";
+      selB.innerHTML = "";
+
+      devices.forEach(function (d) {
+        const o1 = document.createElement("option");
+        o1.value = d.id;
+        o1.textContent = d.name;
+        selA.appendChild(o1);
+
+        const o2 = document.createElement("option");
+        o2.value = d.id;
+        o2.textContent = d.name;
+        selB.appendChild(o2);
+      });
+
+      if (settings.devA) selA.value = settings.devA;
+      else {
+        const vm = devices.find(d => d.name.toLowerCase().includes("voicemeeter input"));
+        if (vm) selA.value = vm.id;
+      }
+
+      if (settings.devB) selB.value = settings.devB;
+      else {
+        const lg = devices.find(d => d.name.toLowerCase().includes("lg sp2w"));
+        if (lg) selB.value = lg.id;
+      }
+    }
+
+    function save() {
+      settings.devA = document.getElementById("devA").value;
+      settings.devB = document.getElementById("devB").value;
+      if (websocket && websocket.readyState === 1) {
+        websocket.send(JSON.stringify({
+          event: "setSettings",
+          context: uuid,
+          payload: settings
+        }));
+      }
+    }
+
+    document.getElementById("devA").addEventListener("change", save);
+    document.getElementById("devB").addEventListener("change", save);
+  </script>
+</body>
+</html>

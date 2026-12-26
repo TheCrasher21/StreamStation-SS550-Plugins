@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/actionIcon",
+      "Name": "Now Playing",
+      "States": [
+        {
+          "Image": "images/default",
+          "TitleAlignment": "middle",
+          "FontSize": "12"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Muestra lo que se está reproduciendo (Spotify, YouTube, etc.) y permite pausar/reanudar",
+      "UUID": "com.streamcraft.nowplaying.current",
+      "PropertyInspectorPath": "PropertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "StreamCraft",
+  "Category": "Gaming y Multimedia",
+  "CategoryIcon": "images/icon",
+  "CodePath": "NowPlayingPlugin.exe",
+  "CodePathWin": "NowPlayingPlugin.exe",
+  "Description": "Muestra la canción o video actual con carátula y botón Play/Pause",
+  "Name": "Multimedia (Now Playing)",
+  "Icon": "images/icon",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  }
+}
